@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NATA - Waktu Shalat & Cuaca</title>
+    <meta name="description" content="Aplikasi pengingat waktu shalat dan perkiraan cuaca modern.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="fade-in">
+    <!-- Sticky Glassmorphism Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">
+                    <h1>NATA</h1>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="digital-clock" id="digital-clock">00:00:00</div>
+                <div id="location-display" class="location-display">Menunggu lokasi...</div>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Search -->
+        <div class="location-search-container">
+            <div class="location-search">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="city-input" class="city-input" placeholder="Cari kota (mis. Jakarta, Tokyo)...">
+                <button id="search-btn" class="btn primary-btn">Cari</button>
+                <button id="locate-btn" class="btn secondary-btn" title="Gunakan GPS">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                </button>
+            </div>
+        </div>
+
+
+
+        <div class="dashboard">
+            <!-- Weather Section (Hero Card) -->
+            <section class="card weather-card" id="weather-section">
+                <!-- Skeletons -->
+                <div class="skeleton-container" id="weather-skeleton">
+                    <div class="skeleton skeleton-weather-main"></div>
+                </div>
+
+                <div id="weather-content" style="display: none; height: 100%; display: flex; flex-direction: column;">
+                    <div class="weather-hero" id="weather-hero">
+                        <div class="weather-hero-overlay"></div>
+                        <div class="weather-info-main" style="position: relative; z-index: 2;">
+                            <h2 id="weather-city-name" class="weather-city-name">Lokasi</h2>
+                            <img id="weather-icon" src="" alt="Ikon Cuaca" class="weather-icon" style="display: none;">
+                            <div class="weather-temp-container">
+                                <div class="weather-temp" id="weather-temp">--°C</div>
+                                <div class="weather-desc" id="weather-desc">--</div>
+                            </div>
+                        </div>
+                        <div class="weather-details" id="weather-details" style="display: none; position: relative; z-index: 2;">
+                            <div class="detail-item">
+                                <i class="fa-solid fa-droplet"></i>
+                                <span>Kelembapan: <strong id="weather-humidity">--%</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="forecast-container" id="forecast-container" style="display: none;">
+                        <h3>Prakiraan Berikutnya</h3>
+                        <div class="forecast-list" id="forecast-list">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Waktu Shalat Section -->
+            <section class="card prayer-card">
+                <!-- Highlight Next Prayer -->
+                <div class="next-prayer-hero" id="next-prayer-container">
+                    <p class="next-prayer-label">Shalat Berikutnya</p>
+                    <h3 id="next-prayer-name">...</h3>
+                    <div class="countdown" id="countdown">--:--:--</div>
+                </div>
+
+                <div class="skeleton-container" id="prayer-skeleton">
+                    <div class="skeleton skeleton-row"></div>
+                    <div class="skeleton skeleton-row"></div>
+                    <div class="skeleton skeleton-row"></div>
+                </div>
+
+                <!-- Horizontal / Grid Prayer List -->
+                <div class="prayer-grid" id="prayer-list" style="display: none;">
+                    <div class="prayer-item" id="prayer-Fajr">
+                        <i class="fa-solid fa-cloud-moon"></i>
+                        <span class="prayer-name">Subuh</span>
+                        <span class="prayer-time">--:--</span>
+                    </div>
+                    <div class="prayer-item" id="prayer-Dhuhr">
+                        <i class="fa-solid fa-sun"></i>
+                        <span class="prayer-name">Dzuhur</span>
+                        <span class="prayer-time">--:--</span>
+                    </div>
+                    <div class="prayer-item" id="prayer-Asr">
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        <span class="prayer-name">Ashar</span>
+                        <span class="prayer-time">--:--</span>
+                    </div>
+                    <div class="prayer-item" id="prayer-Maghrib">
+                        <i class="fa-solid fa-moon"></i>
+                        <span class="prayer-name">Maghrib</span>
+                        <span class="prayer-time">--:--</span>
+                    </div>
+                    <div class="prayer-item" id="prayer-Isha">
+                        <i class="fa-solid fa-star-and-crescent"></i>
+                        <span class="prayer-name">Isya</span>
+                        <span class="prayer-time">--:--</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
